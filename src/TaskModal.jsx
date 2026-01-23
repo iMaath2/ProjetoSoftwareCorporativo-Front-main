@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import api from './services/api';
 
-function TaskModal({ tarefa, onClose, onUpdate, usuarioLogado, listaUsuarios }) {
+function TaskModal({ tarefa, onClose, onUpdate, usuarioLogado, listaUsuarios }) {   
     const [activeTab, setActiveTab] = useState('detalhes');
     const [titulo, setTitulo] = useState(tarefa.titulo);
     const [descricao, setDescricao] = useState(tarefa.descricao || '');
@@ -96,13 +96,21 @@ function TaskModal({ tarefa, onClose, onUpdate, usuarioLogado, listaUsuarios }) 
         return new Date(dataString).toLocaleString('pt-BR');
     };
 
-    // Lógica Central de Separação
     const isLogDoSistema = (texto) => {
-        const logs = ["Moveu a tarefa", "Responsável alterado", "Criada via", "Concluída em"];
-        return logs.some(l => texto.includes(l));
-    };
-
-    // Filtros
+            const logs = [
+                "Moveu a tarefa", 
+                "Responsável alterado", 
+                "Criada via", 
+                "Concluída em",
+                "Tarefa criada",           
+                "Alterou o título",        
+                "Atualizou a descrição",   
+                "Registrou",               
+                "Editou um registro",     
+                "Excluiu um registro"      
+            ];
+            return logs.some(l => texto.includes(l));
+        };
     const listaLogsSistema = todosComentarios.filter(c => isLogDoSistema(c.texto));
     const listaComentariosUsuario = todosComentarios.filter(c => !isLogDoSistema(c.texto));
 
